@@ -1,23 +1,31 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
+import Slider from './components/Slider';
+import CommentSection from './components/CommentSection';
+import Sidebar from './components/SideBar';
 
 function App() {
+  const [theme, setTheme] = useState('dark');
+
+  const toggleTheme = () => {
+    setTheme(currentTheme => (currentTheme === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={`App ${theme}`}>
+      <div className="theme-switcher">
+          <button onClick={toggleTheme} aria-label="Switch theme">
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
+      </div>
+      
+      <Slider />
+      <div className="page-content">
+        <div className="content-layout">
+          <CommentSection />
+          <Sidebar />
+        </div>
+      </div>
     </div>
   );
 }
